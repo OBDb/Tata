@@ -536,7 +536,8 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DD01"}, "freq": 600,
   "signals": [
-    {"id": "TATA_ODO_V2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmin": 0, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+    {"id": "TATA_ODO_V2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmin": 0, "nullmax": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"},
+    {"id": "TATA_ODO_V2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "nullmin": 0,                      "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "DE11"}, "freq": 30,
   "signals": [
