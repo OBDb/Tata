@@ -467,6 +467,14 @@
   "signals": [
     {"id": "TATA_TURBO_EXH_GAS_INT_T", "path": "Engine", "fmt": { "len": 8, "max": 1275, "mul": 5, "unit": "celsius" }, "name": "Turbo exhaust gas intake temperature"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "05CF"}, "freq": 5,
+  "signals": [
+    {"id": "TATA_DEF_PURGE_PUMP_CMD", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Diesel exhaust fluid purge pump command"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "05D0"}, "freq": 5,
+  "signals": [
+    {"id": "TATA_DEF_PUMP_CMD", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Diesel exhaust fluid pump command"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "05D6"}, "freq": 1,
   "signals": [
     {"id": "TATA_AUXILIARY_CLT_PMP", "path": "Engine", "fmt": { "len": 8, "max": 100, "mul": 20, "div": 51, "unit": "percent" }, "name": "Auxiliary coolant pump, desired value"}
@@ -841,7 +849,8 @@
   ]},
 { "hdr": "7E4", "dbg": true, "cmd": {"22": "4913"}, "freq": 1,
   "signals": [
-    {"id": "TATA_BATTERY_MAX_REGEN", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100, "unit": "kilowatts" }, "name": "Battery, maximum regen"}
+    {"id": "TATA_BATTERY_MAX_REGEN", "path": "Battery", "fmt": { "len": 16, "max": 655.35, "div": 100,                 "unit": "kilowatts" }, "name": "Battery, maximum regen"},
+    {"id": "TATA_HVB_REGEN_LIMIT",   "path": "Battery", "fmt": { "len": 16, "max": 655,    "div": 100, "nullmax": 655, "unit": "kilowatts" }, "name": "Regenerative power limit"}
   ]},
 { "hdr": "7E4", "dbg": true, "cmd": {"22": "4914"}, "freq": 1,
   "signals": [
@@ -934,8 +943,9 @@
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "498F"}, "freq": 1,
   "signals": [
-    {"id": "TATA_CHARGE_V",   "path": "Battery", "fmt": {          "len": 8, "max": 240, "min": 200, "mul": 2, "unit": "volts" }, "name": "Charge voltage"},
-    {"id": "TATA_CHARGE_CUR", "path": "Battery", "fmt": {"bix": 8, "len": 8, "max": 40,                        "unit": "amps"  }, "name": "Charge, current"}
+    {"id": "TATA_CHARGE_V",   "path": "Battery", "fmt": {          "len": 8,  "max": 240, "min": 200, "mul": 2,                             "unit": "volts" }, "name": "Charge voltage"},
+    {"id": "TATA_AC_INPUT_V", "path": "Battery", "fmt": {          "len": 16, "max": 511,                       "div": 128, "nullmax": 511, "unit": "volts" }, "name": "Charger input voltage"},
+    {"id": "TATA_CHARGE_CUR", "path": "Battery", "fmt": {"bix": 8, "len": 8,  "max": 40,                                                    "unit": "amps"  }, "name": "Charge, current"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "FD37"}, "freq": 10,
   "signals": [
